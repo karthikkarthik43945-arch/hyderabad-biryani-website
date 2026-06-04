@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hyderabad Biryani - Authentic Hyderabadi Biryani Experience. Taste the tradition, served fresh every day. Premium dine-in and online ordering.">
+    <title>Hyderabad Biryani | Authentic Royal Dining Experience</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================
+           1. CSS VARIABLES & BASE THEME
+           ========================================== */
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #121212;
+            --bg-tertiary: #1a1a1a;
+            --gold: #d4af37;
+            --gold-hover: #f3e5ab;
+            --red-dark: #6e0013;
+            --red-light: #9e001c;
+            --text-light: #ffffff;
+            --text-muted: #bcbcbc;
+            --border-color: #2a2a2a;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-hover);
+        }
+
+        /* Reusable Components & Helpers */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-display);
+            color: var(--gold);
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-light);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 0;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            text-decoration: none;
+            gap: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--gold), #aa8010);
+            color: var(--bg-primary);
+            border: 1px solid var(--gold);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--gold);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            transform: translateY(-3px);
+        }
+
+        /* Animation class for scroll-reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================
+           2. NAVIGATION HEADER
+           ========================================== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            border-bottom: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+        }
+
+        header.sticky {
+            background: var(--bg-primary);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid var(--red-dark);
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--text-light);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .logo i {
+            color: var(--red-light);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition-smooth);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-btn {
+            display: none;
+            cursor: pointer;
+            color: var(--text-light);
+            font-size: 1.5rem;
+        }
+
+        /* ==========================================
+           3. HERO SECTION
+           ========================================== */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.85)), 
+                        url('https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 20px;
+            z-index: 10;
+        }
+
+        .hero-badge {
+            font-family: var(--font-display);
+            color: var(--gold);
+            font-size: 1.4rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 25px;
+            background: linear-gradient(135deg, var(--text-light) 60%, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* Decorative Background Elements */
+        #home::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(to top, var(--bg-primary), transparent);
+            z-index: 1;
+        }
+
+        /* ==========================================
+           4. ABOUT SECTION
+           ========================================== */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-content h3 {
+            font-family: var(--font-display);
+            font-size: 2.2rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .about-text {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .feature-icon {
+            color: var(--gold);
+            font-size: 1.5rem;
+            background: rgba(110, 0, 19, 0.3);
+            padding: 12px;
+            border-radius: 50%;
+            border: 1px solid var(--gold);
+        }
+
+        .feature-card h4 {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 5px;
+        }
+
+        .feature-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .about-images {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            position: relative;
+        }
+
+        .about-img {
+            width: 100%;
+            border: 2px solid var(--gold);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.5);
+            object-fit: cover;
+        }
+
+        .about-img-1 {
+            grid-column: 1 / span 8;
+            grid-row: 1;
+            z-index: 2;
+            aspect-ratio: 4/5;
+        }
+
+        .about-img-2 {
+            grid-column: 5 / -1;
+            grid-row: 1;
+            margin-top: 80px;
+            z-index: 1;
+            aspect-ratio: 4/5;
+        }
+
+        /* ==========================================
+           5. MENU SECTION
+           ========================================== */
+        #menu {
+            background-color: var(--bg-secondary);
+        }
+
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--border-color);
+            padding: 10px 24px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            font-family: var(--font-body);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--gold);
+            color: var(--bg-primary);
+            border-color: var(--gold);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-item {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            transition: var(--transition-smooth);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .menu-img-wrapper {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 16/10;
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .menu-item:hover .menu-img {
+            transform: scale(1.1);
+        }
+
+        .menu-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--red-light);
+            color: var(--text-light);
+            padding: 5px 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu-info {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .menu-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+        }
+
+        .menu-item-title {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-light);
+        }
+
+        .menu-item-price {
+            font-family: var(--font-display);
+            color: var(--gold);
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .menu-item-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .menu-item-action {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+        }
+
+        .menu-order-btn {
+            background: transparent;
+            border: none;
+            color: var(--gold);
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition-smooth);
+        }
+
+        .menu-order-btn:hover {
+            color: var(--gold-hover);
+            transform: translateX(5px);
+        }
+
+        /* ==========================================
+           6. GALLERY SECTION
+           ========================================== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            border: 1px solid var(--border-color);
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(110, 0, 19, 0.85);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition-smooth);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-item:hover .gallery-img {
+            transform: scale(1.15);
+        }
+
+        .gallery-overlay i {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+        }
+
+        .gallery-overlay p {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            color: var(--text-light);
+            font-weight: 600;
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+            transition-delay: 0.1s;
+        }
+
+        .gallery-item:hover .gallery-overlay i,
+        .gallery-item:hover .gallery-overlay p {
+            transform: translateY(0);
+        }
+
+        /* Lightbox modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 80%;
+            border: 2px solid var(--gold);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            color: var(--text-light);
+            font-size: 2.5rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .lightbox-close:hover {
+            color: var(--gold);
+        }
+
+        /* ==========================================
+           7. CUSTOMER REVIEWS
+           ========================================== */
+        #reviews {
+            background-color: var(--bg-secondary);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .review-card {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            padding: 40px 30px;
+            position: relative;
+            transition: var(--transition-smooth);
+        }
+
+        .review-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .quote-icon {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2.5rem;
+            color: rgba(212, 175, 55, 0.08);
+        }
+
+        .rating {
+            color: var(--gold);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .review-text {
+            color: var(--text-muted);
+            font-style: italic;
+            margin-bottom: 30px;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .reviewer-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--gold);
+        }
+
+        .reviewer-name {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .reviewer-title {
+            font-size: 0.75rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ==========================================
+           8. SPECIAL FEATURES (RESERVATION)
+           ========================================== */
+        .reservation-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+
+        .reservation-info {
+            background: linear-gradient(rgba(110, 0, 19, 0.9), rgba(10, 10, 10, 0.95)),
+                        url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80') center/cover no-repeat;
+            padding: 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .reservation-info h3 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+        }
+
+        .reservation-info p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            font-size: 1rem;
+        }
+
+        .reservation-contact-list {
+            list-style: none;
+        }
+
+        .reservation-contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .reservation-contact-list i {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .reservation-form-container {
+            padding: 60px;
+        }
+
+        .reservation-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 10px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            color: var(--gold);
+        }
+
+        .form-control {
+            width: 100%;
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 12px 16px;
+            color: var(--text-light);
+            font-family: var(--font-body);
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--gold);
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.3);
+        }
+
+        textarea.form-control {
+            resize: none;
+        }
+
+        .submit-btn {
+            grid-column: span 2;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        /* Success Message styling */
+        .form-success {
+            display: none;
+            grid-column: span 2;
+            background: rgba(0, 128, 0, 0.15);
+            border: 1px solid green;
+            color: #4cd137;
+            padding: 15px;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================
+           9. CONTACT & GOOGLE MAPS SECTION
+           ========================================== */
+        #contact {
+            background-color: var(--bg-secondary);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1.8fr;
+            gap: 50px;
+        }
+
+        .contact-details {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            padding: 50px 40px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: var(--gold);
+            background: rgba(110, 0, 19, 0.3);
+            border: 1px solid var(--gold);
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-text h4 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .contact-text p, .contact-text a {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .contact-text a:hover {
+            color: var(--gold);
+        }
+
+        .map-container {
+            border: 2px solid var(--border-color);
+            position: relative;
+            height: 100%;
+            min-height: 400px;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(1) invert(0.9) contrast(1.2);
+        }
+
+        /* ==========================================
+           10. FOOTER SECTION
+           ========================================== */
+        footer {
+            background-color: var(--bg-primary);
+            border-top: 1px solid var(--border-color);
+            padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-display);
+            color: var(--gold);
+            font-size: 1.25rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        .footer-about p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-icons a {
+            color: var(--text-light);
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+        }
+
+        .social-icons a:hover {
+            background-color: var(--gold);
+            color: var(--bg-primary);
+            transform: translateY(-3px);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .newsletter-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .newsletter-form {
+            display: flex;
+        }
+
+        .newsletter-form input {
+            background-color: var(--bg-tertiary);
+            border: 1px solid var(--border-color);
+            padding: 12px;
+            color: var(--text-light);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .newsletter-form input:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .newsletter-btn {
+            background-color: var(--gold);
+            color: var(--bg-primary);
+            border: none;
+            padding: 0 20px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .newsletter-btn:hover {
+            background-color: var(--gold-hover);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .copyright {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .footer-bottom-links {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        .footer-bottom-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .footer-bottom-links a:hover {
+            color: var(--gold);
+        }
+
+        /* ==========================================
+           11. FLOATING ELEMENTS & SPECIAL INTERACTIVE
+           ========================================== */
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--red-light);
+            color: var(--text-light);
+            border: 1px solid var(--gold);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-smooth);
+        }
+
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--gold);
+            color: var(--bg-primary);
+            transform: translateY(-5px);
+        }
+
+        /* Floating WhatsApp Button */
+        .whatsapp-floating {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 2px 2px 20px rgba(0,0,0,0.4);
+            z-index: 999;
+            text-decoration: none;
+            animation: pulse-whatsapp 2s infinite;
+        }
+
+        @keyframes pulse-whatsapp {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        /* ==========================================
+           12. RESPONSIVE DESIGN (MEDIA QUERIES)
+           ========================================== */
+        @media (max-width: 1024px) {
+            .about-grid, .contact-grid, .reservation-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-img-2 {
+                margin-top: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .hero-title {
+                font-size: 2.8rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            /* Responsive Mobile Menu */
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--bg-primary);
+                flex-direction: column;
+                align-items: center;
+                padding: 50px 0;
+                transition: var(--transition-smooth);
+                z-index: 999;
+                border-top: 1px solid var(--border-color);
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .nav-cta {
+                display: none; /* Hide top CTA on mobile */
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .reservation-form {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width, .submit-btn, .form-success {
+                grid-column: span 1;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reservation-info, .reservation-form-container {
+                padding: 40px 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-details {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+       1. FLOATING ELEMENTS
+       ========================================== -->
+    <!-- WhatsApp Chat Float -->
+    <a href="https://wa.me/919876543210?text=Hi%21%20I%20would%20like%20to%20place%20an%20order%20from%20Hyderabad%20Biryani." target="_blank" class="whatsapp-floating" title="Chat via WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Back to Top Button -->
+    <div class="back-to-top" id="scrollTopBtn">
+        <i class="fas fa-chevron-up"></i>
+    </div>
+
+    <!-- Lightbox Modal for Gallery -->
+    <div class="lightbox" id="galleryLightbox">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <img class="lightbox-content" id="lightboxImg">
+    </div>
+
+
+    <!-- ==========================================
+       2. HEADER NAVIGATION
+       ========================================== -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <i class="fas fa-fire"></i> HYDERABAD <span>BIRYANI</span>
+            </a>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">Our Story</a></li>
+                <li><a href="#menu" class="nav-link">Menu</a></li>
+                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="#reviews" class="nav-link">Reviews</a></li>
+                <li><a href="#reservation" class="nav-link">Reservation</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+
+            <div class="nav-cta">
+                <a href="#reservation" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.8rem;">Book A Table</a>
+            </div>
+
+            <div class="menu-btn" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ==========================================
+       3. HERO SECTION
+       ========================================== -->
+    <section id="home">
+        <div class="hero-content">
+            <span class="hero-badge">Royal Taste of the Deccan</span>
+            <h1 class="hero-title">Authentic Hyderabadi Biryani Experience</h1>
+            <p class="hero-subtitle">Taste the tradition, slow-cooked in clean firewood, served fresh every day with secret heritage spices.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">View Menu <i class="fas fa-utensils"></i></a>
+                <a href="#reservation" class="btn btn-outline">Order Now <i class="fas fa-shopping-bag"></i></a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+       4. ABOUT SECTION
+       ========================================== -->
+    <section id="about" class="section container">
+        <div class="about-grid">
+            <div class="about-content reveal">
+                <span class="section-subtitle">Since 1982</span>
+                <h2 class="section-title">The Legend of Spice</h2>
+                <div style="margin-top: 30px;"></div>
+                <h3 style="font-size: 1.6rem; margin-bottom: 15px;">A Royal Culinary Legacy</h3>
+                <p class="about-text">
+                    For over four decades, Hyderabad Biryani has stood as a guardian of authentic Nizami culinary traditions. Our methods remain untouched by time: slow 'Dum' cooking over wood-fire embers, premium-grade basmati rice, handpicked whole spices, and succulent meats marinated in thick fresh curd.
+                </p>
+                <p class="about-text">
+                    Whether you are dining with family or hosting an elegant feast, we provide an opulent setting where history meets exceptional flavor.
+                </p>
+                
+                <div class="about-features">
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+                        <div>
+                            <h4>100% Fresh Ingredients</h4>
+                            <p>Hand-ground spices and organic, fresh produce daily.</p>
+                        </div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><i class="fas fa-users"></i></div>
+                        <div>
+                            <h4>Family Friendly</h4>
+                            <p>A luxurious ambiance crafted for memorable gatherings.</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="#reservation" class="btn btn-primary">Reserve a Table</a>
+            </div>
+
+            <div class="about-images reveal" style="transition-delay: 0.2s;">
+                <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80" alt="Royal Biryani Plate" class="about-img about-img-1">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="Restaurant Interior" class="about-img about-img-2">
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+       5. MENU SECTION
+       ========================================== */ -->
+    <section id="menu" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Specials of the House</span>
+                <h2 class="section-title">Our Signature Menu</h2>
+            </div>
+
+            <div class="menu-filters reveal">
+                <button class="filter-btn active" data-filter="all">All Items</button>
+                <button class="filter-btn" data-filter="biryani">Biryani</button>
+                <button class="filter-btn" data-filter="kebabs">Kebabs</button>
+                <button class="filter-btn" data-filter="starters">Starters</button>
+                <button class="filter-btn" data-filter="beverages">Beverages</button>
+            </div>
+
+            <div class="menu-grid reveal" style="transition-delay: 0.2s;">
+                <!-- Chicken Biryani -->
+                <div class="menu-item" data-category="biryani">
+                    <div class="menu-img-wrapper">
+                        <span class="menu-badge">Best Seller</span>
+                        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=600&q=80" alt="Chicken Biryani" class="menu-img">
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-title-row">
+                            <h3 class="menu-item-title">Special Chicken Dum Biryani</h3>
+                            <span class="menu-item-price">₹349</span>
+                        </div>
+                        <p class="menu-item-desc">Fragrant basmati rice layered with juicy chicken marinated in yogurt, raw spices, and cooked on slow-fire 'Dum' style.</p>
+                        <div class="menu-item-action">
+                            <span class="rating"><i class="fas fa-star"></i> 4.9 (450+)</span>
+                            <button class="menu-order-btn" onclick="orderItem('Special Chicken Dum Biryani')">Order Now <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mutton Biryani -->
+                <div class="menu-item" data-category="biryani">
+                    <div class="menu-img-wrapper">
+                        <span class="menu-badge">Chef's Choice</span>
+                        <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=600&q=80" alt="Mutton Biryani" class="menu-img">
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-title-row">
+                            <h3 class="menu-item-title">Royal Mutton Dum Biryani</h3>
+                            <span class="menu-item-price">₹449</span>
+                        </div>
+                        <p class="menu-item-desc">Tender premium cuts of fresh goat meat cooked to melting texture, blended with royal saffron-infused premium long-grain rice.</p>
+                        <div class="menu-item-action">
+                            <span class="rating"><i class="fas fa-star"></i> 5.0 (520+)</span>
+                            <button class="menu-order-btn" onclick="orderItem('Royal Mutton Dum Biryani')">Order Now <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Veg Biryani -->
+                <div class="menu-item" data-category="biryani">
+                    <div class="menu-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1642821373181-696a54913e93?auto=format&fit=crop&w=600&q=80" alt="Veg Biryani" class="menu-img">
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-title-row">
+                            <h3 class="menu-item-title">Nizami Veg Dum Biryani</h3>
+                            <span class="menu-item-price">₹299</span>
+                        </div>
+                        <p class="menu-item-desc">Garden-fresh assorted seasonal vegetables, seasoned herbs, paneer, and rich brown onions layered gracefully with fine basmati.</p>
+                        <div class="menu-item-action">
+                            <span class="rating"><i class="fas fa-star"></i> 4.7 (280+)</span>
+                            <button class="menu-order-btn" onclick="orderItem('Nizami Veg Dum Biryani')">Order Now <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kebabs -->
+                <div class="menu-item" data-category="kebabs">
+                    <div class="menu-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=600&q=80" alt="Chicken Malai Kebab" class="menu-img">
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-title-row">
+                            <h3 class="menu-item-title">Murgh Malai Kebab</h3>
+                            <span class="menu-item-price">₹280</span>
+                        </div>
+                        <p class="menu-item-desc">Boneless chicken chunk pieces marinaded in dynamic fresh cream, local cheese, and mild spices grilled to a delicate smoky char.</p>
+                        <div class="menu-item-action">
+                            <span class="rating"><i class="fas fa-star"></i> 4.8 (190+)</span>
+                            <button class="menu-order-btn" onclick="orderItem('Murgh Malai Kebab')">Order Now <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Starters -->
+                <div class="menu-item" data-category="starters">
+                    <div class="menu-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&w=600&q=80" alt="Starters" class="menu-img">
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-title-row">
+                            <h3 class="menu-item-title">Deccani Apollo Fish</h3>
+                            <span class="menu-item-price">₹320</span>
+                        </div>
+                        <p class="menu-item-desc">Classic Hyderabadi seasoned crisp-fried boneless fish tossed in yogurt, green chillies, curry leaves, and secret red spice sauce.</p>
+                        <div class="menu-item-action">
+                            <span class="rating"><i class="fas fa-star"></i> 4.8 (310+)</span>
+                            <button class="menu-order-btn" onclick="orderItem('Deccani Apollo Fish')">Order Now <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beverages -->
+                <div class="menu-item" data-category="beverages">
+                    <div class="menu-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80" alt="Shahi Lassi" class="menu-img">
+                    </div>
+                    <div class="menu-info">
+                        <div class="menu-title-row">
+                            <h3 class="menu-item-title">Shahi Saffron Lassi</h3>
+                            <span class="menu-item-price">₹99</span>
+                        </div>
+                        <p class="menu-item-desc">Thick churned sweet yogurt elixir with dry nuts, pure organic rose water, and natural saffron strands topped with fresh cream.</p>
+                        <div class="menu-item-action">
+                            <span class="rating"><i class="fas fa-star"></i> 4.9 (410+)</span>
+                            <button class="menu-order-btn" onclick="orderItem('Shahi Saffron Lassi')">Order Now <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+       6. GALLERY SECTION
+       ========================================== -->
+    <section id="gallery" class="section container">
+        <div class="section-header reveal">
+            <span class="section-subtitle">Visual Feast</span>
+            <h2 class="section-title">The Royal Ambience</h2>
+        </div>
+
+        <div class="gallery-grid reveal">
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80')">
+                <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=400&q=80" alt="Food item" class="gallery-img">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                    <p>Signature Dum Biryani</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80')">
+                <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=400&q=80" alt="Interior" class="gallery-img">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                    <p>Royal Dining Room</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80')">
+                <img src="https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=400&q=80" alt="Kebabs" class="gallery-img">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                    <p>Charcoal Clay Oven</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=800&q=80')">
+                <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=400&q=80" alt="Spices" class="gallery-img">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                    <p>Authentic Slow Cooking</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80')">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=80" alt="Tandoori" class="gallery-img">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                    <p>Mixed Platters</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=800&q=80')">
+                <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=400&q=80" alt="Fine Dining" class="gallery-img">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                    <p>Luxury Seating Area</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&w=800&q=80')">
+                <img src="https://images.unsplash.com/photo-1601050690597-df056fb4ce78?auto=format&fit=crop&w=400&q=80" alt="Starters" class="gallery-img">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                    <p>Crispy Deccani Starters</p>
+                </div>
+            </div>
+            <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80')">
+                <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80" alt="Beverages" class="gallery-img">
+                <div class="gallery-overlay">
+                    <i class="fas fa-search-plus"></i>
+                    <p>Cold Crafted Beverages</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+       7. CUSTOMER REVIEWS (6 TESTIMONIALS)
+       ========================================== -->
+    <section id="reviews" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Patron Testimonials</span>
+                <h2 class="section-title">What Our Guests Say</h2>
+            </div>
+
+            <div class="reviews-grid reveal">
+                <!-- Card 1 -->
+                <div class="review-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Absolutely the finest mutton biryani outside of Hyderabad. The spices are incredibly balanced, not overly spicy, but packed with intense flavor."</p>
+                    <div class="reviewer-info">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80" alt="Rahul Sharma" class="reviewer-img">
+                        <div>
+                            <h4 class="reviewer-name">Rahul Sharma</h4>
+                            <span class="reviewer-title">Food Journalist</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="review-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"The ambiance inside is genuinely royal and luxury. The service matches the stellar food quality. The Shahi Saffron Lassi was the best way to wrap up a great lunch experience."</p>
+                    <div class="reviewer-info">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=80" alt="Aishwarya Rao" class="reviewer-img">
+                        <div>
+                            <h4 class="reviewer-name">Aishwarya Rao</h4>
+                            <span class="reviewer-title">Dine-in Patron</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="review-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"The authentic woodfire dum cooking creates a highly distinctive flavor profile in the rice. Excellent family-friendly spacing, and the online reservation works seamlessly."</p>
+                    <div class="reviewer-info">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Arjun Verma" class="reviewer-img">
+                        <div>
+                            <h4 class="reviewer-name">Arjun Verma</h4>
+                            <span class="reviewer-title">Regular Guest</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="review-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="far fa-star"></i>
+                    </div>
+                    <p class="review-text">"The Deccani Apollo Fish starter is phenomenal. It goes incredibly well as an appetizer. The Biryani quantities are highly generous, and easily enough for two hungry people."</p>
+                    <div class="reviewer-info">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80" alt="Zoya Akhtar" class="reviewer-img">
+                        <div>
+                            <h4 class="reviewer-name">Zoya Khan</h4>
+                            <span class="reviewer-title">Culinary Critic</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="review-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"I ordered online through their floating WhatsApp integration and the process was extremely fast and personalized. Received piping hot food within 30 minutes!"</p>
+                    <div class="reviewer-info">
+                        <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=100&q=80" alt="Siddharth Roy" class="reviewer-img">
+                        <div>
+                            <h4 class="reviewer-name">Siddharth Roy</h4>
+                            <span class="reviewer-title">Online Customer</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="review-card">
+                    <i class="fas fa-quote-right quote-icon"></i>
+                    <div class="rating">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-text">"Very fresh spices and top quality premium rice. You can tell they do not use artificial colors or MSGs. Definitely returning for our official corporate dinners."</p>
+                    <div class="reviewer-info">
+                        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Meera Sen" class="reviewer-img">
+                        <div>
+                            <h4 class="reviewer-name">Meera Sen</h4>
+                            <span class="reviewer-title">HR Executive</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+       8. TABLE RESERVATION FORM
+       ========================================== -->
+    <section id="reservation" class="section container">
+        <div class="reservation-wrapper reveal">
+            <div class="reservation-info">
+                <h3>Book A Table</h3>
+                <p>Enjoy a hassle-free, premium royal fine-dine dining experience. Reserve your seats in advance to ensure instant seating during peak hours.</p>
+                <ul class="reservation-contact-list">
+                    <li><i class="fas fa-phone-alt"></i> +91 98765 43210</li>
+                    <li><i class="fas fa-envelope"></i> bookings@hyderabadbiryani.com</li>
+                    <li><i class="fas fa-clock"></i> Mon - Sun: 11:00 AM - 11:30 PM</li>
+                </ul>
+            </div>
+
+            <div class="reservation-form-container">
+                <form class="reservation-form" id="bookingForm" onsubmit="handleReservationSubmit(event)">
+                    <div class="form-group">
+                        <label for="resName">Full Name</label>
+                        <input type="text" id="resName" class="form-control" placeholder="E.g., Rajesh Kumar" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resPhone">Phone Number</label>
+                        <input type="tel" id="resPhone" class="form-control" placeholder="E.g., +91 9876543210" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resGuests">Number of Guests</label>
+                        <select id="resGuests" class="form-control" required>
+                            <option value="">Select Guests</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 Persons</option>
+                            <option value="4">4 Persons</option>
+                            <option value="6">6 Persons</option>
+                            <option value="8">8+ Persons</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="resDate">Reservation Date</label>
+                        <input type="date" id="resDate" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resTime">Preferred Time</label>
+                        <input type="time" id="resTime" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="resPreference">Seating Choice</label>
+                        <select id="resPreference" class="form-control">
+                            <option value="standard">Standard Dining Room</option>
+                            <option value="royal">Royal Nizami Lounge</option>
+                            <option value="window">Window Side Table</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="resNotes">Special Instructions (Optional)</label>
+                        <textarea id="resNotes" class="form-control" rows="3" placeholder="Any dietary restrictions or surprise arrangements..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary submit-btn">Confirm My Table</button>
+                    
+                    <div class="form-success" id="successMsg">
+                        <i class="fas fa-check-circle"></i> Reservation request submitted successfully! We will contact you shortly via SMS/Email to confirm.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+       9. CONTACT & GOOGLE MAPS SECTION
+       ========================================== -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-subtitle">Reach Us</span>
+                <h2 class="section-title">Visit Our Royal Kitchens</h2>
+            </div>
+
+            <div class="contact-grid reveal">
+                <div class="contact-details">
+                    <!-- Address -->
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-text">
+                            <h4>Our Address</h4>
+                            <p>Plot No. 45, Nizams Heritage Arcade, Jubilee Hills Road No. 36, Near Metro Pillar 1640, Hyderabad, Telangana, 500033</p>
+                        </div>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                        <div class="contact-text">
+                            <h4>Direct Booking Line</h4>
+                            <p><a href="tel:+919876543210">+91 98765 43210</a></p>
+                            <p><a href="tel:+910408765432">+91 040 8765 4321</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                        <div class="contact-text">
+                            <h4>Send An Email</h4>
+                            <p><a href="mailto:info@hyderabadbiryani.com">info@hyderabadbiryani.com</a></p>
+                            <p><a href="mailto:support@hyderabadbiryani.com">support@hyderabadbiryani.com</a></p>
+                        </div>
+                    </div>
+
+                    <!-- Working Hours -->
+                    <div class="contact-item">
+                        <div class="contact-icon"><i class="fas fa-clock"></i></div>
+                        <div class="contact-text">
+                            <h4>Dining Hours</h4>
+                            <p><strong>Monday – Sunday:</strong> 11:00 AM – 11:30 PM</p>
+                            <p><strong>Home Delivery:</strong> 11:00 AM – Midnight</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-container">
+                    <!-- Custom styled Google Maps iframe -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.9469146054817!2d78.4069503!3d17.4287019!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb91350172dbfd%3A0xc3b5ef2136e053f5!2sJubilee%20Hills%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==========================================
+       10. FOOTER SECTION
+       ========================================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-about">
+                    <a href="#home" class="logo" style="margin-bottom: 20px;">
+                        <i class="fas fa-fire"></i> HYDERABAD <span>BIRYANI</span>
+                    </a>
+                    <p>Bringing you the absolute best and most authentic aromatic royal culinary creations since 1982. Pure premium quality guaranteed.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">Our Story</a></li>
+                        <li><a href="#menu">Our Menu</a></li>
+                        <li><a href="#gallery">Interior & Food Gallery</a></li>
+                        <li><a href="#reservation">Book Table</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Our Menu Category</h4>
+                    <ul class="footer-links">
+                        <li><a href="#menu" onclick="triggerFilter('biryani')">Traditional Dum Biryani</a></li>
+                        <li><a href="#menu" onclick="triggerFilter('kebabs')">Clay Tandoor Kebabs</a></li>
+                        <li><a href="#menu" onclick="triggerFilter('starters')">Deccani Spiced Starters</a></li>
+                        <li><a href="#menu" onclick="triggerFilter('beverages')">Saffron & Milk Beverages</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Newsletter</h4>
+                    <p class="newsletter-text">Subscribe to receive exclusive secret offers, royal food tasting events, and unique holiday coupons.</p>
+                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing to our newsletter!')">
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit" class="newsletter-btn"><i class="fas fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2026 Hyderabad Biryani Restaurant. All rights preserved.</p>
+                <ul class="footer-bottom-links">
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ==========================================
+       11. JAVASCRIPT LOGIC & INTERACTIONS
+       ========================================== -->
+    <script>
+        // --- STICKY NAV ON SCROLL ---
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('sticky');
+            } else {
+                header.classList.remove('sticky');
+            }
+        });
+
+        // --- MOBILE NAV TOGGLE ---
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            // Toggle hamburger icon between bars and times (X)
+            const icon = menuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Close menu on nav-link click (mobile)
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-times');
+            });
+        });
+
+        // --- MENU DYNAMIC CATEGORY FILTERING ---
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const menuItems = document.querySelectorAll('.menu-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Remove active class from buttons
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filterValue = btn.getAttribute('data-filter');
+
+                menuItems.forEach(item => {
+                    const itemCategory = item.getAttribute('data-category');
+                    if (filterValue === 'all' || itemCategory === filterValue) {
+                        item.style.display = 'flex';
+                        // Add quick scale transition
+                        item.style.opacity = '0';
+                        setTimeout(() => {
+                            item.style.opacity = '1';
+                        }, 50);
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Helper function to simulate footer menu selection redirection
+        function triggerFilter(category) {
+            const button = document.querySelector(`.filter-btn[data-filter="${category}"]`);
+            if (button) {
+                button.click();
+            }
+        }
+
+        // --- INTERACTIVE WHATSAPP ITEM ORDERING ---
+        function orderItem(itemName) {
+            const phone = "919876543210"; 
+            const formattedMessage = encodeURIComponent(`Hi! I would like to place an order for: "${itemName}" from Hyderabad Biryani. Please coordinate delivery.`);
+            const whatsappUrl = `https://wa.me/${phone}?text=${formattedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // --- GALLERY LIGHTBOX SYSTEM ---
+        const lightbox = document.getElementById('galleryLightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+
+        function openLightbox(src) {
+            lightbox.style.display = 'flex';
+            lightboxImg.src = src;
+        }
+
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+        }
+
+        // Close lightbox when clicking outside the main image
+        lightbox.addEventListener('click', (e) => {
+            if (e.target !== lightboxImg) {
+                closeLightbox();
+            }
+        });
+
+        // --- TABLE RESERVATION FORM ---
+        function handleReservationSubmit(event) {
+            event.preventDefault();
+            
+            // Gather values for processing simulation
+            const name = document.getElementById('resName').value;
+            const phone = document.getElementById('resPhone').value;
+            const guests = document.getElementById('resGuests').value;
+            const date = document.getElementById('resDate').value;
+            const time = document.getElementById('resTime').value;
+            const preference = document.getElementById('resPreference').value;
+            const notes = document.getElementById('resNotes').value;
+
+            // Form Submit Actions
+            const successMsg = document.getElementById('successMsg');
+            successMsg.style.display = 'block';
+
+            // Auto-scroll to message
+            successMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+            // Send WhatsApp confirmation simulation as option
+            setTimeout(() => {
+                if (confirm(`Would you like to send a direct booking confirmation request via WhatsApp?`)) {
+                    const waPhone = "919876543210";
+                    const text = encodeURIComponent(`Table Reservation Request:\nName: ${name}\nPhone: ${phone}\nGuests: ${guests}\nDate: ${date}\nTime: ${time}\nPreference: ${preference}\nNotes: ${notes}`);
+                    window.open(`https://wa.me/${waPhone}?text=${text}`, '_blank');
+                }
+                document.getElementById('bookingForm').reset();
+                successMsg.style.display = 'none';
+            }, 1000);
+        }
+
+        // --- SCROLL ANIMATION EFFECTS (Intersection Observer) ---
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOnScroll = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Trigger only once
+                }
+            });
+        }, {
+            threshold: 0.15 // Animates when 15% of the element is visible
+        });
+
+        revealElements.forEach(element => {
+            revealOnScroll.observe(element);
+        });
+
+        // --- BACK TO TOP BUTTON ---
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 600) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Set minimum reservation date to current date dynamically
+        const dateInput = document.getElementById('resDate');
+        if (dateInput) {
+            const today = new Date().toISOString().split('T')[0];
+            dateInput.min = today;
+        }
+    </script>
+</body>
+</html>
